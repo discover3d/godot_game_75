@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://cb028yyldu3j8"]
+
+[ext_resource type="Script" path="res://scripts/Entities/Button.cs" id="1_2vg76"]
+[ext_resource type="Texture2D" uid="uid://dbctr43o42f5k" path="res://assets/tilesheets/colored-transparent_packed.png" id="1_7qlw4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lh2nv"]
+size = Vector2(14, 14)
+
+[node name="Button" type="Area2D" node_paths=PackedStringArray("UnpressedSprite", "DepressedSprite")]
+collision_layer = 0
+collision_mask = 15
+script = ExtResource("1_2vg76")
+UnpressedSprite = NodePath("UnpressedSprite")
+DepressedSprite = NodePath("DepressedSprite")
+
+[node name="UnpressedSprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_7qlw4")
+offset = Vector2(8, 8)
+region_enabled = true
+region_rect = Rect2(688, 192, 16, 16)
+
+[node name="DepressedSprite" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.0431373, 1, 0.513726, 1)
+texture = ExtResource("1_7qlw4")
+offset = Vector2(8, 8)
+region_enabled = true
+region_rect = Rect2(688, 192, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_lh2nv")

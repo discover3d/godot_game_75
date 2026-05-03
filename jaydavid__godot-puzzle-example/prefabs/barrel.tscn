@@ -1,0 +1,64 @@
+[gd_scene load_steps=9 format=3 uid="uid://dwslwv11a3hei"]
+
+[ext_resource type="Script" path="res://scripts/Entities/Barrel.cs" id="1_ijnny"]
+[ext_resource type="Texture2D" uid="uid://dbctr43o42f5k" path="res://assets/tilesheets/colored-transparent_packed.png" id="1_k0cro"]
+[ext_resource type="Script" path="res://scripts/Movement/SettleToGridTile.cs" id="4_k548t"]
+[ext_resource type="Script" path="res://scripts/Interaction/Pusher.cs" id="4_v2se6"]
+[ext_resource type="Script" path="res://scripts/Interaction/Pushable.cs" id="5_6e6yj"]
+[ext_resource type="Script" path="res://scripts/Interaction/ButtonPresser.cs" id="6_plfl2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r6ubx"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3j8da"]
+size = Vector2(14, 14)
+
+[node name="Barrel" type="RigidBody2D" node_paths=PackedStringArray("Pusher", "Pushable")]
+collision_mask = 15
+gravity_scale = 0.0
+script = ExtResource("1_ijnny")
+Pusher = NodePath("Pusher")
+Pushable = NodePath("Pushable")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("1_k0cro")
+offset = Vector2(8, 8)
+region_enabled = true
+region_rect = Rect2(208, 208, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_r6ubx")
+
+[node name="GridSettler" type="Area2D" parent="." node_paths=PackedStringArray("Target")]
+script = ExtResource("4_k548t")
+Target = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GridSettler"]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_3j8da")
+
+[node name="Pusher" type="RayCast2D" parent="."]
+position = Vector2(8, 8)
+target_position = Vector2(0, 16)
+collision_mask = 15
+collide_with_areas = true
+script = ExtResource("4_v2se6")
+
+[node name="Pushable" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_6e6yj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pushable"]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_r6ubx")
+
+[node name="ButtonPresser" type="Area2D" parent="."]
+collision_mask = 16
+script = ExtResource("6_plfl2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonPresser"]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_r6ubx")

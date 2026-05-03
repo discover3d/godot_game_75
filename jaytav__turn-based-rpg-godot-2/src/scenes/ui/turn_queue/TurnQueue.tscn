@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://c840vmpv5yr8e"]
+
+[ext_resource type="Script" path="res://src/scenes/ui/turn_queue/TurnQueue.cs" id="1_28uwf"]
+
+[node name="TurnQueue" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_28uwf")
+
+[node name="Container" type="HFlowContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 72.0
+grow_horizontal = 2
+theme_override_constants/h_separation = 0
+alignment = 1

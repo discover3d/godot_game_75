@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3 uid="uid://btvjjdl54r2ip"]
+
+[ext_resource type="Script" path="res://scripts/Entities/Key.cs" id="1_ahf24"]
+[ext_resource type="Texture2D" uid="uid://dbctr43o42f5k" path="res://assets/tilesheets/colored-transparent_packed.png" id="1_onxod"]
+[ext_resource type="Script" path="res://scripts/Interaction/Pushable.cs" id="2_h8o16"]
+[ext_resource type="Script" path="res://scripts/Interaction/Pusher.cs" id="4_fa1cp"]
+[ext_resource type="Script" path="res://scripts/Movement/SettleToGridTile.cs" id="5_dtsq4"]
+[ext_resource type="Script" path="res://scripts/Interaction/Unlocker.cs" id="6_v4d7w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6buqg"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e8wpg"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_67goq"]
+size = Vector2(14, 14)
+
+[node name="Key" type="RigidBody2D" node_paths=PackedStringArray("Pusher", "Pushable", "Unlocker")]
+collision_layer = 4
+collision_mask = 7
+gravity_scale = 0.0
+script = ExtResource("1_ahf24")
+Pusher = NodePath("Pusher")
+Pushable = NodePath("Pushable")
+Unlocker = NodePath("Unlocker")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("1_onxod")
+offset = Vector2(8, 8)
+region_enabled = true
+region_rect = Rect2(528, 176, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_6buqg")
+
+[node name="GridSettler" type="Area2D" parent="." node_paths=PackedStringArray("Target")]
+script = ExtResource("5_dtsq4")
+Target = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GridSettler"]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_e8wpg")
+
+[node name="Pusher" type="RayCast2D" parent="."]
+position = Vector2(8, 8)
+target_position = Vector2(0, 16)
+collision_mask = 15
+collide_with_areas = true
+script = ExtResource("4_fa1cp")
+
+[node name="Pushable" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_h8o16")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pushable"]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_6buqg")
+
+[node name="Unlocker" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("6_v4d7w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Unlocker"]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_67goq")

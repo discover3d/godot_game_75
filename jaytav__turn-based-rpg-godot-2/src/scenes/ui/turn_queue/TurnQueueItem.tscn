@@ -1,0 +1,81 @@
+[gd_scene load_steps=5 format=3 uid="uid://cplc0ah8ha6me"]
+
+[ext_resource type="Script" path="res://src/scenes/ui/turn_queue/TurnQueueItem.cs" id="1_3lc5x"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_y3ln0"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_8pjho"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_iu7xd"]
+
+[node name="TurnQueueItem" type="Control"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 3
+anchor_right = 0.0555556
+anchor_bottom = 0.0987654
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 0
+script = ExtResource("1_3lc5x")
+metadata/_edit_use_anchors_ = true
+
+[node name="Outline" type="TextureRect" parent="."]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_y3ln0")
+
+[node name="FocusedOutline" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_y3ln0")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(0.819608, 0.858824, 0.917647, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_8pjho")
+
+[node name="TurnEndedTint" type="TextureRect" parent="."]
+modulate = Color(0, 0, 0, 0.196078)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_iu7xd")
+
+[node name="Button" type="Button" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="onButtonPressed"]

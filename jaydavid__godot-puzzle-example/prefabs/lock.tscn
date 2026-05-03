@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://dl8sh1nmev3f5"]
+
+[ext_resource type="Script" path="res://scripts/Entities/Lock.cs" id="1_3ii63"]
+[ext_resource type="Texture2D" uid="uid://dbctr43o42f5k" path="res://assets/tilesheets/colored-transparent_packed.png" id="1_q15f8"]
+[ext_resource type="Script" path="res://scripts/Interaction/Unlockable.cs" id="3_lf6xe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r6ubx"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7glt8"]
+size = Vector2(14, 14)
+
+[node name="Lock" type="StaticBody2D" node_paths=PackedStringArray("Unlockable")]
+collision_layer = 8
+collision_mask = 11
+script = ExtResource("1_3ii63")
+Unlockable = NodePath("Unlockable")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("1_q15f8")
+offset = Vector2(8, 8)
+region_enabled = true
+region_rect = Rect2(0, 176, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_r6ubx")
+
+[node name="Unlockable" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("3_lf6xe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Unlockable"]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_7glt8")

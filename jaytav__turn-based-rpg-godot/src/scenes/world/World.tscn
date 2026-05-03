@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://nq0c4i33us6x"]
+
+[ext_resource type="Texture2D" uid="uid://2rxvv545dh36" path="res://tile.svg" id="1_lx6pr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_thmhn"]
+texture = ExtResource("1_lx6pr")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ivyts"]
+tile_size = Vector2i(64, 64)
+sources/1 = SubResource("TileSetAtlasSource_thmhn")
+
+[node name="World" type="Node2D" groups=["World"]]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_ivyts")
+format = 2
+layer_0/name = "Floor"

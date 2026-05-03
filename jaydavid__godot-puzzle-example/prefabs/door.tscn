@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://bcimq26kw0urm"]
+
+[ext_resource type="Script" path="res://scripts/Entities/Door.cs" id="1_hh388"]
+[ext_resource type="Texture2D" uid="uid://dbctr43o42f5k" path="res://assets/tilesheets/colored-transparent_packed.png" id="2_5f054"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r6ubx"]
+size = Vector2(14, 14)
+
+[node name="Door" type="StaticBody2D" node_paths=PackedStringArray("OpenSprite", "ClosedSprite", "Collision")]
+z_index = 3
+collision_layer = 8
+collision_mask = 11
+script = ExtResource("1_hh388")
+OpenSprite = NodePath("DoorOpened")
+ClosedSprite = NodePath("DoorClosed")
+Collision = NodePath("Collision")
+
+[node name="DoorOpened" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_5f054")
+offset = Vector2(8, 8)
+region_enabled = true
+region_rect = Rect2(192, 176, 16, 16)
+
+[node name="DoorClosed" type="Sprite2D" parent="."]
+texture = ExtResource("2_5f054")
+offset = Vector2(8, 8)
+region_enabled = true
+region_rect = Rect2(208, 176, 16, 16)
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_r6ubx")

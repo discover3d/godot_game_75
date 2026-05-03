@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bv711dkgrfyrl"]
+
+[ext_resource type="PackedScene" uid="uid://nq0c4i33us6x" path="res://src/scenes/world/World.tscn" id="1_uuve4"]
+
+[node name="World" instance=ExtResource("1_uuve4")]
+
+[node name="TileMap" parent="." index="1"]
+layer_0/tile_data = PackedInt32Array(0, 1, 0, 65536, 1, 0, 131072, 1, 0, 131073, 1, 0, 131074, 1, 0, 65538, 1, 0, 2, 1, 0, 1, 1, 0, 65537, 1, 0)

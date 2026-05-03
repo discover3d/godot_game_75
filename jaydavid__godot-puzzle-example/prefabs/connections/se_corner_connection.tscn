@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://bbj8yo2l7me2g"]
+
+[ext_resource type="Script" path="res://scripts/Entities/Connection.cs" id="1_dfxjo"]
+[ext_resource type="Texture2D" uid="uid://dbctr43o42f5k" path="res://assets/tilesheets/colored-transparent_packed.png" id="2_gw61f"]
+
+[node name="Connection" type="Node2D" node_paths=PackedStringArray("InactiveSprite", "ActiveSprite")]
+script = ExtResource("1_dfxjo")
+InactiveSprite = NodePath("Inactive")
+ActiveSprite = NodePath("Active")
+
+[node name="Inactive" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 0, 0.372549)
+position = Vector2(16, 16)
+rotation = 3.14159
+texture = ExtResource("2_gw61f")
+offset = Vector2(8, 8)
+region_enabled = true
+region_rect = Rect2(240, 64, 16, 16)
+
+[node name="Active" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0, 1, 0, 0.498039)
+position = Vector2(16, 16)
+rotation = 3.14159
+texture = ExtResource("2_gw61f")
+offset = Vector2(8, 8)
+region_enabled = true
+region_rect = Rect2(240, 48, 16, 16)

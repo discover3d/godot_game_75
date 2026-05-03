@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://cme2ifw7aiw30"]
+
+[ext_resource type="PackedScene" uid="uid://bl2x8b8g6gmeh" path="res://sprite_2d.tscn" id="1_qw2u2"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sprite2D" parent="." instance=ExtResource("1_qw2u2")]
+
+[node name="Button" type="Button" parent="."]
+offset_left = 44.0
+offset_top = 37.0
+offset_right = 253.0
+offset_bottom = 126.0
+text = "Toggle Motion"
+
+[connection signal="pressed" from="Button" to="Sprite2D" method="_on_button_pressed"]

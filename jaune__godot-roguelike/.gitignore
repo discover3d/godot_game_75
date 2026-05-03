@@ -1,0 +1,9 @@
+.import
+.mono
+*.translation
+out
+.vscode
+*.tiled-session
+
+bin
+obj

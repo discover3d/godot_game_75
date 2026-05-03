@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://sikeq3drtbdq"]
+
+[ext_resource type="Script" path="res://src/character/Character.cs" id="1_e4bpx"]
+[ext_resource type="Texture2D" uid="uid://b5e6lqdebjssf" path="res://assets/textures/character.svg" id="1_tjtkr"]
+
+[node name="Character" type="Node2D"]
+script = ExtResource("1_e4bpx")
+
+[node name="Actions" type="Node" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_tjtkr")

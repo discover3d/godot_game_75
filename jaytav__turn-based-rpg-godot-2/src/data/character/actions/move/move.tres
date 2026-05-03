@@ -1,0 +1,7 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://dv1lhb11f06vr"]
+
+[ext_resource type="Script" path="res://src/data/character/actions/move/Move.cs" id="1_7pg4j"]
+
+[resource]
+resource_name = "Move"
+script = ExtResource("1_7pg4j")

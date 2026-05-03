@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://6x5t5en4fvme"]
+
+[ext_resource type="PackedScene" uid="uid://c840vmpv5yr8e" path="res://src/scenes/ui/turn_queue/TurnQueue.tscn" id="1_vnqtk"]
+
+[node name="UI" type="CanvasLayer"]
+
+[node name="TurnQueue" parent="." instance=ExtResource("1_vnqtk")]
